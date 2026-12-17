@@ -15,12 +15,10 @@
     {%- set select_sql = 'select * from ' ~ union -%}
     {%- if execute -%}
         {%- set select_columns = dbt.get_columns_in_query(select_sql) -%}
-        {%- for col in select_columns -%}
-            {%- if col not in except -%}
-                {%- if relation_alias %}{{ relation_alias }}.{% else %}{%- endif -%}{{ adapter.quote(col) }}
-                {{ ", " if not loop.last -}}
-            {%- endif -%}
-    {%- endfor -%}
+        {%- for col in select_columns if col not in except -%}
+            {%- if relation_alias %}{{ relation_alias }}.{% else %}{%- endif -%}{{ adapter.quote(col) }}
+            {{ ", " if not loop.last -}}
+        {%- endfor -%}
     {%- endif -%}
 
 {%- endmacro -%}
